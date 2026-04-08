@@ -129,3 +129,16 @@ def team_stats(request, team_id=None):
         {'team_labels': team_labels, "ws_count": ws_count, 'all_teams': teams,
          'team_id': team.id}
     )
+
+    # ---------------- DASHBOARD VIEW ---------------- #
+
+def dashboard(request):
+    total_users = User.objects.count()
+    total_workshops = Workshop.objects.count()
+
+    context = {
+        "total_users": total_users,
+        "total_workshops": total_workshops,
+    }
+
+    return render(request, "statistics_app/dashboard.html", context)

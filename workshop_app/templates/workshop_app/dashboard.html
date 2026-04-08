@@ -1,0 +1,80 @@
+{% extends 'workshop_app/base.html' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+
+    <!-- Heading -->
+    <div class="text-center mb-5">
+        <h2 class="fw-bold">Dashboard</h2>
+        <p class="text-muted">Overview of Workshop System</p>
+    </div>
+
+    <div class="row g-4">
+
+        <!-- Total Workshops -->
+        <div class="col-md-4">
+            <div class="card shadow-lg border-0 rounded-4 text-center p-4">
+                <h5 class="text-muted">Total Workshops</h5>
+                <h2 class="fw-bold text-primary">{{ total_workshops }}</h2>
+            </div>
+        </div>
+
+        <!-- Upcoming Workshops -->
+        <div class="col-md-4">
+            <div class="card shadow-lg border-0 rounded-4 text-center p-4">
+                <h5 class="text-muted">Upcoming Workshops</h5>
+                <h2 class="fw-bold text-success">{{ upcoming_workshops }}</h2>
+            </div>
+        </div>
+
+        <!-- Total Users -->
+        <div class="col-md-4">
+            <div class="card shadow-lg border-0 rounded-4 text-center p-4">
+                <h5 class="text-muted">Total Users</h5>
+                <h2 class="fw-bold text-danger">{{ total_users }}</h2>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+        <div class="card shadow-lg p-4">
+            <h5>Workshop Types</h5>
+            <h2 class="fw-bold text-info">{{ total_types }}</h2>
+        </div>
+    </div>
+
+    <div class="card shadow-lg p-4 mt-5">
+    <h4 class="mb-4 text-center">Workshops per Month</h4>
+    <canvas id="workshopChart"></canvas>
+</div>
+
+    </div>
+
+</div>
+
+<script>
+    var labels = {{ labels|safe }};
+    var data = {{ counts|safe }};
+
+    var ctx = document.getElementById('workshopChart').getContext('2d');
+
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: labels,
+            datasets: [{
+                label: 'Workshops',
+                data: data,
+                backgroundColor: 'rgba(54, 162, 235, 0.6)',
+                borderColor: 'rgba(54, 162, 235, 1)',
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true
+        }
+    });
+</script>
+
+{% endblock %}

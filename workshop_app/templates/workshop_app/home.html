@@ -1,0 +1,47 @@
+{% extends 'workshop_app/base.html' %}
+
+{% block title %}
+Home
+{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5 pt-5 text-center">
+    <h1 class="display-4">FOSSEE Workshop Portal</h1>
+    <p class="lead text-muted">Manage and track workshops easily</p>
+
+    <div class="row mt-5">
+
+        <div class="col-md-4">
+            <div class="card p-4 shadow">
+                <h4>View Workshops</h4>
+                <a href="{% url 'workshop_app:workshop_type_list' %}" class="btn btn-primary mt-3">
+                    Explore
+                </a>
+            </div>
+        </div>
+
+        {% if user.is_authenticated %}
+        <div class="col-md-4">
+            <div class="card p-4 shadow">
+                <h4>Propose Workshop</h4>
+                <a href="{% url 'workshop_app:propose_workshop' %}" class="btn btn-success mt-3">
+                    Propose
+                </a>
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="col-md-4">
+            <div class="card p-4 shadow">
+                <h4>Statistics</h4>
+                <a href="{% url 'statistics_app:public' %}" class="btn btn-info mt-3 text-white">
+                    View Stats
+                </a>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

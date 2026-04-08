@@ -45,3 +45,10 @@ db.sqlite3
 #images/gif
 *.png
 *.gif
+
+venv/
+__pycache__/
+*.pyc
+db.sqlite3
+.vscode/
+*.log

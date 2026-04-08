@@ -16,6 +16,7 @@ Including another URLconf
 from django.conf.urls import url, include
 from django.conf.urls.static import static
 from django.contrib import admin
+from django.urls import path
 from workshop_portal import views
 from django.conf import settings
 
@@ -27,6 +28,8 @@ urlpatterns = [
     url(r'^reset/', include('django.contrib.auth.urls')),
     url(r'^page/', include('cms.urls')),
     url(r'^statistics/', include('statistics_app.urls')),
+    path('admin/', admin.site.urls),
+    path('', views.index, name='home'),
 ]
 
 urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

@@ -33,9 +33,9 @@
 
 </head>
 
-<body>
+<body style="background-color: #f5f7fa;">
 {% block header %}
-    <nav class="navbar navbar-dark navbar-expand-lg bg-dark fixed-top">
+    <nav class="navbar navbar-dark navbar-expand-lg bg-dark fixed-top shadow">
         {% if user.is_authenticated %}
         <a class="navbar-brand text-white" href="{% url 'workshop_app:index' %}">FOSSEE Workshops</a>
         {% else %}
@@ -48,12 +48,12 @@
         <div class="collapse navbar-collapse" id="navbarSupportedContent">
             <ul class="navbar-nav">
                 <li class="nav-item">
-                    <a class="nav-link text-white" href="/">
+                    <a class="nav-link text-white fw-bold" href="/">
                         Home
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link text-white" href="{% url 'statistics_app:public' %}">
+                    <a class="nav-link text-white fw-bold" href="{% url 'statistics_app:public' %}">
                         Workshop Statistics
                     </a>
                 </li>
@@ -62,25 +62,25 @@
             <ul class="navbar-nav mr-auto">
                 {% if request.user|has_group:"instructor" %}
                 <li class="nav-item">
-                    <a class="nav-link text-white" href="{% url 'statistics_app:team' %}">
+                    <a class="nav-link text-white fw-bold" href="{% url 'statistics_app:team' %}">
                         Team Statistics
                     </a>
                 </li>
                 {% endif %}
                 <li class="nav-item">
-                    <a class="nav-link text-white" href="{% url 'workshop_app:workshop_status_instructor' %}">
+                    <a class="nav-link text-white fw-bold" href="{% url 'workshop_app:workshop_status_instructor' %}">
                         Workshop Status
                     </a>
                 </li>
                 {% if not request.user|has_group:"instructor" %}
                     <li class="nav-item">
-                        <a class="nav-link text-white" href="{% url 'workshop_app:propose_workshop' %}">
+                        <a class="nav-link text-white fw-bold" href="{% url 'workshop_app:propose_workshop' %}">
                             Propose Workshop
                         </a>
                     </li>
                 {% endif %}
                 <li class="nav-item">
-                    <a class="nav-link text-white" href="{% url 'workshop_app:workshop_type_list' %}">
+                    <a class="nav-link text-white fw-bold" href="{% url 'workshop_app:workshop_type_list' %}">
                         Workshop Types
                     </a>
                 </li>
@@ -110,7 +110,7 @@
     </nav>
 {% endblock %}
 
-<div class="base-content">
+<div class="base-content" style="margin-top: 80px;">
     {% block content %}
         <h1>Base Template Content. Please override me</h1>
     {% endblock %}
@@ -119,17 +119,19 @@
 <script>
     {% if messages %}
         {% for message in messages %}
-            toastr[{% if message.tags %} "{{ message.tags }}" {% else %} "info" {% endif %}]("{{ message }}");
+            toastr["{{ message.tags|default:'info' }}"]("{{ message|escapejs }}");
         {% endfor %}
     {% endif %}
 </script>
 
-</body>
-<footer class="footer">
+<footer class="footer bg-dark text-white text-center py-3 mt-5">
     {% block footer %}
        <div class="container">
            Developed by FOSSEE group, IIT Bombay
        </div> 
     {% endblock %}
 </footer>
+
+</body>
+
 </html>
