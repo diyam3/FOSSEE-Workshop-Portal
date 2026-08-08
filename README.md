@@ -1,5 +1,9 @@
 # **Workshop Booking**
 
+> **Project Attribution**
+>
+> This project is based on the **FOSSEE Workshop Booking Portal**. It has been modified and enhanced as part of a screening/academic project. The original project and applicable licensing/attribution belong to their respective authors.
+
 > This website is for coordinators to book a workshop(s), they can book a workshop based on instructors posts or can propose a workshop date based on their convenience.
 
 
